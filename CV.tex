@@ -34,126 +34,251 @@
 \usepackage{relsize}
 \usepackage{xspace}
 \usepackage{fontawesome}
+
 \usepackage[
     a4paper,
     left=1.2cm,
     right=1.2cm,
-    top=1.1cm,
+    top=1.0cm,
     bottom=1.0cm,
     nohead
 ]{geometry}
 
-\renewcommand{\baselinestretch}{1.15} 
+\renewcommand{\baselinestretch}{1.15}
+
 \usepackage{titlesec}
-\setlist{noitemsep}
-\setlist[itemize]{topsep=0.2em, leftmargin=*}
-\setlist[enumerate]{topsep=0.2em, leftmargin=*}
+
+\setlist{
+    noitemsep,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\setlist[itemize]{topsep=0.1em, leftmargin=*}
+\setlist[enumerate]{topsep=0.1em, leftmargin=*}
 
 \newlength{\interProjectSpacing}
-\setlength{\interProjectSpacing}{0.55em}
+\setlength{\interProjectSpacing}{0.35em}
 \newcommand{\projectsep}{\vspace{\interProjectSpacing}}
+
 \newlength{\intraProjectTitleSep}
-\setlength{\intraProjectTitleSep}{0.25em}
+\setlength{\intraProjectTitleSep}{0.15em}
 \newcommand{\titlebreak}{\\[\intraProjectTitleSep]}
+
 \newlength{\intraProjectListTopSep}
-\setlength{\intraProjectListTopSep}{0.1em}
+\setlength{\intraProjectListTopSep}{0.05em}
 
 \titleformat{\section}
 {\large\bfseries\raggedright}
 {}{0em}
 {}
 [{\color{CVBlue}\titlerule}]
-\titlespacing*{\section}{0cm}{*0.9}{*0.7}
+
+\titlespacing*{\section}{0cm}{*0.7}{*0.5}
 
 \begin{document}
 \pagenumbering{gobble}
 
-% 右上角悬浮证件照（不破坏单页正文布局）
+% 右上角悬浮证件照
 \begin{tikzpicture}[remember picture, overlay]
-    \node[anchor=north east, inner sep=0pt] at ([xshift=-1.2cm, yshift=-0.95cm]current page.north east) {
-\includegraphics[width=2.15cm]{6b154a3b-e3aa-4732-ac7e-7302005ff403.jpg}
+    \node[anchor=north east, inner sep=0pt]
+    at ([xshift=-1.2cm, yshift=-0.95cm]
+    current page.north east) {
+        \includegraphics[width=2.15cm]
+        {6b154a3b-e3aa-4732-ac7e-7302005ff403.jpg}
     };
 \end{tikzpicture}
 
 {\LARGE\bfseries{徐焱}}\\[0.35em]
-{\normalsize{\faPhone\ +86 155-2775-6150 / +49 1626043616 \quad \faEnvelopeO\ \href{mailto:xu1398970260@163.com}{xu1398970260@163.com}}}\\[0.25em]
-{\small\textbf{求职意向：}嵌入式软件工程师实习生（MCU / RTOS / 通信协议方向） \quad|\quad \textbf{可实习时间：}2027年3月左右起（6个月）}
+{\normalsize{\faPhone\ +86 155-2775-6150 / +49 1626043616
+\quad \faEnvelopeO\
+\href{mailto:xu1398970260@163.com}
+{xu1398970260@163.com}}}\\[0.25em]
 
-\section{\makebox[\widthof{\faGraduationCap}][c]{\color{CVBlue}\faGraduationCap}\ 教育背景}    
-\textbf{德国弗莱堡大学 (Albert-Ludwigs-Universität Freiburg)} \hfill 2025.10 -- 至今（预计 2027.10 毕业）\\[0.2em]
-嵌入式系统工程 (Embedded Systems Engineering) \quad 工学硕士
+{\small
+\textbf{求职意向：}AI 算法工程师实习生（LLM / RAG / AI Agent 方向）
+\quad|\quad
+\textbf{可实习时间：}2027年3月左右起（6个月）
+}
+
+% ==================== 教育背景 ====================
+
+\section{\makebox[\widthof{\faGraduationCap}][c]
+{\color{CVBlue}\faGraduationCap}\ 教育背景}
+
+\textbf{德国弗莱堡大学 (Albert-Ludwigs-Universität Freiburg)}
+\hfill 2025.10 -- 至今（预计 2027.10 毕业）\\[0.2em]
+嵌入式系统工程 (Embedded Systems Engineering)
+\quad 工学硕士
+
 \begin{itemize}
-    \item \textbf{核心课程：} 嵌入式系统导论、数字信号处理、机器学习与人工智能基础、高能效电力电子、算法与数据结构
+    \item \textbf{核心课程：}
+    机器学习与人工智能基础、算法与数据结构、
+    数字信号处理、计算机体系结构、嵌入式系统导论
 \end{itemize}
+
 \vspace{0.2em}
-\textbf{武汉轻工大学} \hfill 2020.09 -- 2024.06\\[0.2em]
+
+\textbf{武汉轻工大学}
+\hfill 2020.09 -- 2024.06\\[0.2em]
 通信工程 \quad 工学学士
+
 \begin{itemize}
-    \item \textbf{核心课程：} 嵌入式系统设计、微机原理与单片机应用、信号与系统、计算机网络与通信协议
+    \item \textbf{核心课程：}
+    数字信号处理、信号与系统、Java 程序设计、
+    计算机网络与通信协议、嵌入式系统设计
 \end{itemize}
 
-\section{\makebox[\widthof{\faUsers}][c]{\color{CVBlue}\faUsers}\ 项目与实践经历}
+% ==================== 项目与实践经历 ====================
 
-\textbf{一、【课程实践】基于 FreeRTOS 与 Modbus-RTU 的多传感器通信节点} \hfill 2026.05 -- 2026.08 \titlebreak
-项目描述：面向工业控制与智能终端多外设并发采集场景，基于 ARM Cortex-M 平台搭建高实时性边缘采集与协议通信节点。
+\section{\makebox[\widthof{\faUsers}][c]
+{\color{CVBlue}\faUsers}\ 项目与实践经历}
+
+% 项目一
+% 当前为拟开展项目，实际完成后再修改项目状态及成果描述。
+
+\textbf{一、【课程实践】基于 RAG 与 AI Agent 的企业技术文档智能问答系统}
+\hfill 开发计划中 \titlebreak
+
+项目描述：面向企业知识管理与技术文档检索需求，
+计划构建融合大语言模型、检索增强生成与智能体工具调用的问答系统。
+
 \begin{itemize}[topsep=\intraProjectListTopSep]
-    \item \textbf{多任务实时调度：} 基于 \textbf{FreeRTOS} 设计抢占式多任务架构，利用\textbf{消息队列（Queue）、互斥量（Mutex）与二值信号量}解耦传感器数据采集、协议帧解析与指令响应任务，关键控制指令响应延迟低于 2ms。
-    \item \textbf{总线与通信协议：} 实现 \textbf{Modbus-RTU（UART/RS485）} 从机通信协议栈，编写状态机完成寄存器读写解析与 \textbf{CRC16} 校验；结合 \textbf{DMA + 串口空闲中断与环形缓冲区（RingBuffer）} 处理不定长数据帧，持续压力测试零丢包。
-    \item \textbf{工程构建与仿真：} 脱离传统 IDE 依赖，使用 \textbf{CMake 与 ARM-GCC} 搭建命令行交叉编译链，在仿真环境下结合 GDB 断点调试排查任务栈溢出及临界区资源竞争问题。
+
+    \item \textbf{RAG 知识库构建：}
+    拟基于 \textbf{Python 与 LangChain} 搭建端到端 RAG 流水线，
+    实现 PDF 文档解析、文本分块、Embedding 向量化及
+    \textbf{FAISS} 向量索引，支持文档语义检索与答案来源引用。
+
+    \item \textbf{检索策略优化：}
+    拟结合 \textbf{BM25 关键词检索、向量检索与 Rerank 重排序}，
+    构建混合检索机制，优化上下文召回质量，
+    并通过测试问答集评估检索召回率及回答准确性。
+
+    \item \textbf{AI Agent 与系统集成：}
+    拟基于 \textbf{LangGraph} 实现多轮对话、任务路由及工具调用，
+    使用 \textbf{FastAPI 与 Streamlit} 构建交互式问答系统，
+    支持知识库更新、会话管理与异常处理。
+
 \end{itemize}
 
 \projectsep
 
-\textbf{二、【课程实践】基于 STM32 与自定义串口协议的 Bootloader 固件升级系统} \hfill 2026.02 -- 2026.04 \titlebreak
-项目描述：针对嵌入式设备远程固件迭代与升级可靠性需求，设计支持分包传输、完整性校验与异常保护的片上引导程序（IAP）。
+% 项目二
+
+\textbf{二、【竞赛项目】基于深度学习与边缘计算的实时目标识别系统}
+\hfill 2021.04 -- 2022.05 \titlebreak
+
+项目描述：面向低算力边缘设备的实时视觉感知需求，
+基于树莓派平台实现深度学习模型部署与多目标实时识别。
+
 \begin{itemize}[topsep=\intraProjectListTopSep]
-    \item \textbf{Flash 分区与跳转：} 合理规划内部 Flash 地址空间（Bootloader 区 / App 应用程序区 / 参数标志区）；固件校验通过后，规范执行关闭全局中断、反初始化外设、重设主堆栈指针（MSP）及重定向中断向量表（\texttt{SCB->VTOR}）并安全跳转至主程序。
-    \item \textbf{可靠传输与防砖机制：} 基于 \textbf{UART} 设计轻量级自定义帧协议（帧头 + 包序号 + 128B 载荷 + CRC16 校验），配合上位机脚本实现分包下发、ACK 应答及超时重传；引入独立看门狗（IWDG）与状态标志位，防止升级意外断电导致设备变砖。
+
+    \item \textbf{深度学习模型部署与优化：}
+    基于 \textbf{YOLO 系列目标检测模型} 实现边缘端目标识别，
+    通过模型裁剪与量化技术优化推理性能，
+    实现 10--15 FPS 实时推理，识别准确率达到 90\% 以上。
+
+    \item \textbf{数据预处理与边缘计算：}
+    设计边缘端数据预处理脚本，滤除冗余噪声数据，
+    优化低算力设备下的推理效率与系统响应性能；
+    项目获中国高校计算机大赛--网络技术挑战赛华中区三等奖。
+
 \end{itemize}
 
 \projectsep
 
-\textbf{三、【生产实习】基于 STM32 的高精度生理信号采集与数字滤波单元} \hfill 2023.03 -- 2023.06 \titlebreak
-项目描述：基于 STM32 独立开发高精度信号采集与处理装置，实现传感器数据的同步采集、数字滤波及上位机实时传输。
+% 项目三
+
+\textbf{三、【竞赛项目】基于 SDN 的网络流量监控与动态调度系统}
+\hfill 2022.03 -- 2022.12 \titlebreak
+
+项目描述：面向网络资源优化与实时数据传输需求，
+在 Linux 环境下实现网络拓扑构建、链路状态监控及动态负载均衡。
+
 \begin{itemize}[topsep=\intraProjectListTopSep]
-    \item \textbf{底层外设与时序：} 独立配置\textbf{定时器触发 ADC 同步采样与 DMA 循环传输}（采样率 250Hz），结合示波器完成前端模拟滤波电路与单片机外设的软硬件联调。
-    \item \textbf{数字信号处理：} 针对复杂电磁环境下的工频干扰与基线漂移，在 MCU 端部署 \textbf{50Hz 数字陷波器与 IIR 滤波器} 进行实时波形平滑处理，有效提升信噪比。
-    \item \textbf{上位机通信调试：} 设计精简二进制串口通信协议，以 115200 波特率将实时滤波波形与状态帧上传至上位机进行可视化监控。
+
+    \item \textbf{数据采集与实时监控：}
+    基于 \textbf{Ubuntu 与 Python} 构建虚拟网络拓扑，
+    模拟 100 Mbps 并发流量，实现网络延迟、
+    丢包率及链路状态的实时监控。
+
+    \item \textbf{动态调度策略设计：}
+    基于链路状态设计动态流表控制逻辑，
+    实现拥塞检测、路径切换与负载均衡，
+    将网络平均吞吐量提升 20\%；
+    项目获中国高校计算机大赛--网络技术挑战赛华中区二等奖。
+
 \end{itemize}
+
+\projectsep
+
+% 项目四
+
+\textbf{四、【生产实习】基于 STM32 的生理信号采集与数字信号处理系统}
+\hfill 2023.03 -- 2023.06 \titlebreak
+
+项目描述：基于 STM32 实现生理信号实时采集、
+数据预处理及数字滤波，完成软硬件系统集成。
+
+\begin{itemize}[topsep=\intraProjectListTopSep]
+
+    \item \textbf{数据采集与数字信号处理：}
+    基于 ADC 与 DMA 实现 250Hz 实时数据采集，
+    设计 \textbf{50Hz 数字陷波器} 抑制工频干扰，
+    改善生理信号质量与波形稳定性。
+
+    \item \textbf{系统集成与调试：}
+    完成数据采集、数字滤波及实时波形显示模块的集成，
+    具备数据处理、底层驱动开发与软硬件联合调试经验。
+
+\end{itemize}
+
+% ==================== 专业技能 ====================
 
 \section{\makebox[\widthof{\faCogs}][c]
 {\color{CVBlue}\faCogs}\ 专业技能}
 
 \begin{itemize}
-    \item \textbf{编程语言：}
-    熟练使用 C 语言进行嵌入式软件开发，
-    掌握指针、结构体、内存管理、状态机及模块化设计，
-    熟悉 C++11/14 与 Python 基础编程。
 
-    \item \textbf{MCU 与实时操作系统：}
-    熟悉 STM32 及 ARM Cortex-M 内核架构，
-    掌握 NVIC、DMA、ADC、Timer、Flash 等外设开发，
-    熟悉 FreeRTOS 任务调度、任务间通信、
-    同步机制及内存管理。
+    \item \textbf{编程语言与算法：}
+    熟悉 \textbf{Python、C/C++}，
+    掌握基础数据结构与算法、模块化程序设计、
+    数据预处理及软件开发方法。
 
-    \item \textbf{通信接口与协议：}
-    熟悉 UART、I2C、SPI、CAN、RS485 等通信接口，
-    具备 Modbus-RTU 协议解析、自定义通信协议设计、
-    CRC 校验及数据缓冲区管理经验。
+    \item \textbf{大模型与 AI 应用（学习中）：}
+    RAG 检索增强生成、Embedding、Prompt Engineering、
+    向量数据库、LangChain、LangGraph、
+    AI Agent 与 Tool Calling。
 
-    \item \textbf{工程构建与调试：}
-    熟悉 CMake、Makefile、ARM-GCC、GDB、Git
-    及 Linux 开发环境，具备交叉编译、
-    软件调试及英文芯片技术文档阅读能力。
+    \item \textbf{机器学习与深度学习：}
+    熟悉机器学习与深度学习基础理论，
+    具备 YOLO 目标检测、模型量化、
+    边缘端模型部署及推理优化实践经验。
 
-    \item \textbf{硬件测试：}
-    熟悉示波器、逻辑分析仪、万用表等调试工具，
-    具备硬件原理图阅读及软硬件联合调试能力。
+    \item \textbf{工程开发与系统集成：}
+    熟悉 \textbf{Linux、Git、Shell} 开发环境，
+    具备网络通信、数字信号处理、嵌入式软件开发
+    及软硬件系统集成经验。
+
 \end{itemize}
-\section{\makebox[\widthof{\faList}][c]{\color{CVBlue}\faList}\ 获奖情况 \& 其他}
+
+% ==================== 获奖情况与其他 ====================
+
+\section{\makebox[\widthof{\faList}][c]
+{\color{CVBlue}\faList}\ 获奖情况 \& 其他}
+
 \begin{itemize}
-    \item \textbf{竞赛与荣誉：} 中国高校计算机大赛-网络技术挑战赛省部级二等奖（2022.12）、省部级三等奖（2022.05）；校级二等奖学金
-    \item \textbf{语言能力：} 中文（母语）、英语（C1 流利，TOEFL 95 / GRE 329）、德语（A1/A2 基础）
+
+    \item \textbf{竞赛与荣誉：}
+    中国高校计算机大赛--网络技术挑战赛
+    省部级二等奖（2022.12）、省部级三等奖（2022.05）；
+    校级二等奖学金
+
+    \item \textbf{语言能力：}
+    中文（母语）、英语（TOEFL 95 / GRE 329）、
+    德语（A1/A2 基础）
+
 \end{itemize}
 
 \end{document}
